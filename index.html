@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geigercounter</title>
+<!-- Favicon: das Logo, vom Programm direkt eingebettet (funktioniert ohne Extradatei) -->
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geigercounter">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root { --rand: #d4d4d4; --grau: #666; --hinten: #f2f2f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--hinten); color: #222; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--rand); }
+  header img { width: 44px; height: 44px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .ver { color: var(--grau); font-size: 13px; }
+  header .status { margin-left: auto; font-size: 13px; color: var(--grau); text-align: right; }
+  main { padding: 12px 16px; max-width: 1500px; margin: 0 auto; }
+  .kacheln { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .kachel { background: #fff; border: 1px solid var(--rand); flex: 1 1 150px; padding: 6px 10px; text-align: center; }
+  .kachel .k { font-size: 12px; color: var(--grau); }
+  .kachel .w { font-size: 22px; font-weight: 700; white-space: nowrap; }
+  .leiste { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; background: #fff; border: 1px solid var(--rand); border-bottom: none; padding: 6px 8px; }
+  .leiste .abstand { width: 10px; }
+  button { font: inherit; padding: 4px 12px; border: 1px solid #adadad; background: #ececec; cursor: pointer; border-radius: 2px; }
+  button:hover { background: #e0eefb; border-color: #0078d7; }
+  button.aktiv { background: #cce4f7; border-color: #0078d7; }
+  input[type=date] { font: inherit; padding: 3px 4px; border: 1px solid #adadad; }
+  #csv { margin-left: auto; font-size: 14px; }
+  .diagramm { background: #fff; border: 1px solid var(--rand); padding: 8px 8px 4px; position: relative; }
+  #titel { font-weight: 700; margin: 2px 0 2px 6px; }
+  #hinweis { font-size: 12px; color: #888; margin: 0 0 4px 6px; }
+  canvas { width: 100%; height: 480px; display: block; cursor: crosshair; touch-action: pan-y; }
+  #tipp { position: absolute; pointer-events: none; background: rgba(255,255,225,.96); border: 1px solid #999;
+          padding: 4px 8px; font-size: 13px; white-space: pre; display: none; }
+  footer { font-size: 12px; color: var(--grau); padding: 8px 16px 16px; text-align: center; }
+  .knopf-kopf { margin-left: 8px; }
+  #tageswerteKnopf { margin-left: 12px; }
+  select { font: inherit; padding: 3px 4px; border: 1px solid #adadad; background: #fff; }
+  /* Tageswerte-Ansicht (neuer Tab) */
+  .nur-tage { display: none; }
+  body.tageswerte .nur-tage { display: block; }
+  body.tageswerte .leiste.nur-tage { display: flex; }
+  body.tageswerte .nur-haupt { display: none !important; }
+  #tabelleRahmen { background: #fff; border: 1px solid var(--rand); border-top: none; padding: 8px; overflow-x: auto; }
+  #tabelle { border-collapse: collapse; width: 100%; font-size: 14px; }
+  #tabelle th, #tabelle td { padding: 5px 10px; border-bottom: 1px solid #e6e6e6; text-align: right; white-space: nowrap; }
+  #tabelle th { background: #ebebeb; position: sticky; top: 0; }
+  #tabelle th:nth-child(-n+2), #tabelle td:nth-child(-n+2) { text-align: left; }
+  #tabelle tr:nth-child(even) td { background: #f8f8f8; }
+  #tabelle tr.leer td { color: #999; }
+  #tabelle tr.heute td { font-weight: 700; }
+  #summe { font-weight: 700; padding: 8px 4px 2px; }
+  /* Kontakt */
+  #kontaktHinter { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #kontaktHinter.offen { display: flex; }
+  #kontaktFenster { background: #fff; width: min(480px, 94vw); padding: 18px 20px; border-radius: 4px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  #kontaktFenster h2 { margin: 0 0 12px; font-size: 18px; }
+  #kontaktFenster label { display: block; font-size: 13px; color: var(--grau); margin: 8px 0 3px; }
+  #kontaktFenster input, #kontaktFenster textarea { width: 100%; font: inherit; padding: 6px; border: 1px solid #adadad; }
+  #kontaktFenster textarea { height: 130px; resize: vertical; }
+  #kontaktFenster .unten { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; align-items: center; }
+  #kontaktMeldung { margin-right: auto; font-size: 13px; }
+  .falle { position: absolute; left: -5000px; }
+  @media (max-width: 640px) {
+    canvas { height: 330px; }
+    .kachel .w { font-size: 18px; }
+    header .status { display: none; }
+    #csv { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="">
+  <div><h1>Geigercounter</h1><div class="ver" id="ver"></div></div>
+  <div class="status" id="status">Lade …</div>
+  <button id="kontaktKnopf" class="knopf-kopf" style="display:none" title="Nachricht an den Betreiber senden">✉ Kontakt</button>
+</header>
+
+<main>
+  <div class="kacheln">
+    <div class="kachel"><div class="k">Strahlung</div><div class="w" id="kCpm">–</div></div>
+    <div class="kachel"><div class="k">Durchschnitt</div><div class="w" id="kAvg">–</div></div>
+    <div class="kachel"><div class="k">Dosisleistung</div><div class="w" id="kUsv">–</div></div>
+    <div class="kachel"><div class="k">Dosis heute</div><div class="w" id="kDosis">–</div></div>
+    <div class="kachel"><div class="k">Röhrenspannung</div><div class="w" id="kVolt">–</div></div>
+  </div>
+
+  <div class="leiste nur-haupt">
+    <button id="zurueck" title="Vorheriger Zeitraum">◀</button>
+    <button data-modus="tag">Tag</button>
+    <button data-modus="woche">Woche</button>
+    <button data-modus="monat">Monat</button>
+    <button data-modus="jahr">Jahr</button>
+    <button id="vor" title="Nächster Zeitraum">▶</button>
+    <span class="abstand"></span>
+    <button id="heute">Heute</button>
+    <input type="date" id="datum" title="Datum wählen">
+    <button id="tageswerteKnopf" title="Ein Wert pro Tag – öffnet einen neuen Tab">Tageswerte ↗</button>
+    <a id="csv" href="#">CSV-Datei herunterladen</a>
+  </div>
+  <div class="leiste nur-tage">
+    <button id="tZurueck" title="Zurück zur Übersicht">← Übersicht</button>
+    <span class="abstand"></span>
+    <button id="tLetzte" class="aktiv">Letzte 30 Tage</button>
+    <span class="abstand"></span>
+    Monat:&nbsp;<select id="tMonat"></select>
+    <a id="tCsv" href="#" style="margin-left:auto">Tabelle als CSV herunterladen</a>
+  </div>
+  <div class="diagramm" id="diagramm">
+    <div id="titel">&nbsp;</div>
+    <div id="hinweis">Bereich mit der Maus markieren: vergrößern · Mausrad: zoomen · Doppelklick: alles anzeigen</div>
+    <canvas id="cv"></canvas>
+    <div id="tipp"></div>
+  </div>
+  <div id="tabelleRahmen" class="nur-tage">
+    <table id="tabelle">
+      <thead><tr><th>Datum</th><th>Tag</th><th>Ø CPM</th><th>Min CPM</th><th>Max CPM</th><th>Ø µSv/h</th><th>Dosis µSv</th><th>Messwerte</th><th>Messzeit h</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="summe"></div>
+  </div>
+</main>
+
+<div id="kontaktHinter">
+  <form id="kontaktFenster" autocomplete="on">
+    <h2>Nachricht senden</h2>
+    <label for="kName">Name</label>
+    <input id="kName" name="name" required maxlength="100">
+    <label for="kMail">E-Mail-Adresse (für eine Antwort, freiwillig)</label>
+    <input id="kMail" name="email" type="email" maxlength="200">
+    <label for="kText">Nachricht</label>
+    <textarea id="kText" name="message" required maxlength="5000"></textarea>
+    <input class="falle" id="kFalle" name="_honey" tabindex="-1" autocomplete="off">
+    <div class="unten">
+      <span id="kontaktMeldung"></span>
+      <button type="button" id="kontaktAbbrechen">Abbrechen</button>
+      <button type="submit" id="kontaktSenden">Senden</button>
+    </div>
+  </form>
+</div>
+<footer id="fuss"></footer>
+
+<script>
+"use strict";
+// false = Heimnetz-Webseite (Daten live vom Programm), true = Internet-Webseite (Daten aus JSON-Dateien).
+// Das Programm ersetzt den Wert beim Erzeugen der Internet-Version.
+const STATISCH = true;
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
+
+let info = null;           // Antwort von /api/aktuell
+let daten = null;          // Antwort von /api/daten
+let modus = "tag";
+let datum = null;          // "JJJJ-MM-TT" oder null = heute
+let ansicht = { start: 0, fenster: 24 };   // sichtbarer Ausschnitt in Stunden
+let hover = -1, ziehA = null, ziehB = null;
+let yMax = 10;
+const farben = { cpm: "#1e64c8", geraet: "#e68214", mittel: "#28a050" };
+let breite = 1.6;
+
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const MON = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+const z2 = n => String(n).padStart(2, "0");
+const fmt = (v, d) => Number(v).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// ---------- Adressen ----------
+
+const isoDatum = t => t.toISOString().substring(0, 10);
+function lokalHeute() { const d = new Date(); return d.getFullYear() + "-" + z2(d.getMonth() + 1) + "-" + z2(d.getDate()); }
+function montagVon(d) { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7); return isoDatum(t); }
+function verschiebe(m, d, r) {
+  const t = new Date(d + "T00:00:00Z");
+  if (m === "tag") t.setUTCDate(t.getUTCDate() + r);
+  else if (m === "woche") t.setUTCDate(t.getUTCDate() + 7 * r);
+  else if (m === "monat") { t.setUTCDate(1); t.setUTCMonth(t.getUTCMonth() + r); }
+  else { t.setUTCDate(1); t.setUTCMonth(0); t.setUTCFullYear(t.getUTCFullYear() + r); }
+  return isoDatum(t);
+}
+function dateiName(m, d) {
+  if (m === "woche") return "woche-" + montagVon(d);
+  if (m === "monat") return "monat-" + d.substring(0, 7);
+  if (m === "jahr") return "jahr-" + d.substring(0, 4);
+  return "tag-" + d;
+}
+const frisch = () => "?t=" + Date.now();      // verhindert veraltete Dateien aus dem Browser-Zwischenspeicher
+const urlAktuell = () => STATISCH ? "daten/aktuell.json" + frisch() : "/api/aktuell";
+const urlDaten = (m, d) => STATISCH
+  ? "daten/" + dateiName(m, d || (info && info.heute) || lokalHeute()) + ".json" + frisch()
+  : "/api/daten?modus=" + m + (d ? "&datum=" + d : "");
+const urlCsv = d => STATISCH ? "daten/csv/" + d + ".csv" : "/api/csv?datum=" + d;
+
+// Ersatz, wenn es für einen Zeitraum keine Datei gibt (Internet-Version)
+function leererZeitraum(m, d) {
+  d = d || (info && info.heute) || lokalHeute();
+  return { modus: m, bezug: d, vorher: verschiebe(m, d, -1), nachher: verschiebe(m, d, 1), enthaeltJetzt: false,
+           titel: "Für diesen Zeitraum liegen keine Daten vor.", start: d + "T00:00:00", stunden: 24, jetztH: 0,
+           luecke: 5, faktor: info ? info.faktor : 0.0057, mittel: 0, nameCpm: "CPM", nameMittel: "Ø", nameBand: "", punkte: [] };
+}
+
+// ---------- Laden ----------
+
+async function ladeAktuell() {
+  try {
+    const r = await fetch(urlAktuell(), { cache: "no-store" });
+    info = await r.json();
+    if (info.version) {                                  // Heimnetz-Version
+      $("ver").textContent = "Version " + info.version + " · Gerät " + info.geraet;
+      $("fuss").textContent = "Geigercounter · Version " + info.version + " · Abfrage alle " + info.intervall + " s · Seite aktualisiert sich selbst";
+    } else {                                             // Internet-Version: keine Version, kein Gerät
+      $("ver").textContent = "";
+      $("fuss").textContent = info.stand ? "Datenstand: " + info.stand + " Uhr" : "";
+    }
+    if (info.farben) Object.assign(farben, info.farben);
+    if (info.linienbreite) breite = info.linienbreite;
+    if (info.cpm != null) {
+      $("kCpm").textContent = fmt(info.cpm, 0) + " CPM";
+      $("kAvg").textContent = info.durchschnitt != null ? fmt(info.durchschnitt, 0) + " CPM" : "–";
+      const k = $("kUsv");
+      k.textContent = fmt(info.usvh, 3) + " µSv/h";
+      k.style.color = info.usvh < 0.3 ? "#228b22" : (info.usvh < 1 ? "#e07b00" : "#d00000");
+      $("kVolt").textContent = info.spannung != null ? fmt(info.spannung, 0) + " V" : "–";
+      $("status").textContent = "Letzte Messung: " + info.zeit.substring(11, 19);
+    } else {
+      $("status").textContent = "Noch keine Messung";
+    }
+    $("kDosis").textContent = info.dosisHeute != null ? fmt(info.dosisHeute, 2) + " µSv" : "–";
+    $("kontaktKnopf").style.display = info.kontakt ? "" : "none";
+  } catch (e) {
+    $("status").textContent = "Keine Verbindung zum Programm";
+  }
+}
+
+async function ladeDaten(behalteZoom) {
+  try {
+    const r = await fetch(urlDaten(modus, datum), { cache: "no-store" });
+    let neu;
+    if (r.ok) neu = await r.json();
+    else if (STATISCH) neu = leererZeitraum(modus, datum);
+    else throw new Error(r.status);
+    const gleich = daten && daten.start === neu.start && daten.stunden === neu.stunden;
+    daten = neu;
+    if (!behalteZoom || !gleich) ansicht = { start: 0, fenster: daten.stunden };
+    hover = -1;
+    $("titel").textContent = daten.titel;
+    $("datum").value = daten.bezug;
+    document.querySelectorAll("button[data-modus]").forEach(b => b.classList.toggle("aktiv", b.dataset.modus === modus));
+    const csv = $("csv");
+    if (modus === "tag" && daten.punkte.length > 0) {
+      csv.style.visibility = "visible";
+      csv.href = urlCsv(daten.bezug);
+    } else {
+      csv.style.visibility = "hidden";
+    }
+    zeichne();
+  } catch (e) {
+    $("titel").textContent = "Daten konnten nicht geladen werden.";
+  }
+}
+
+async function zyklus() {
+  await ladeAktuell();
+  if (daten && daten.enthaeltJetzt && ziehA === null) {
+    if (TAGESWERTE) await ladeTageswerte(true); else await ladeDaten(true);
+  }
+  const sek = Math.max(10, (info && (info.aktualisierung || info.intervall)) || 60);
+  setTimeout(zyklus, sek * 1000);
+}
+
+// ---------- Bedienung ----------
+
+document.querySelectorAll("button[data-modus]").forEach(b => b.onclick = () => {
+  modus = b.dataset.modus;
+  if (daten) datum = daten.bezug;
+  ladeDaten(false);
+});
+$("zurueck").onclick = () => { if (daten) { datum = daten.vorher; ladeDaten(false); } };
+$("vor").onclick = () => { if (daten) { datum = daten.nachher; ladeDaten(false); } };
+$("heute").onclick = () => { modus = "tag"; datum = null; ladeDaten(false); };
+$("datum").onchange = e => { if (e.target.value) { datum = e.target.value; ladeDaten(false); } };
+
+// ---------- Koordinaten ----------
+
+let obenRand = 26;          // Platz über dem Diagramm (wächst, wenn die Legende umbricht)
+function plot() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  return { x: 56, y: obenRand, w: Math.max(10, w - 56 - 62), h: Math.max(10, h - obenRand - 42) };
+}
+const xh = (hh, p) => p.x + (hh - ansicht.start) / ansicht.fenster * p.w;
+const hx = (x, p) => ansicht.start + (x - p.x) / p.w * ansicht.fenster;
+const yv = (v, p) => p.y + p.h - v / yMax * p.h;
+const sichtbar = q => q.h >= ansicht.start && q.h <= ansicht.start + ansicht.fenster;
+const startMs = () => Date.parse(daten.start + "Z");          // als UTC rechnen: keine Sommerzeit-Sprünge
+const zeitBei = hh => new Date(startMs() + hh * 3600000);
+const minFenster = () => daten.stunden <= 24 ? 2 / 60 : daten.luecke / 60 * 3;
+
+function begrenzen() {
+  ansicht.fenster = Math.max(minFenster(), Math.min(daten.stunden, ansicht.fenster));
+  ansicht.start = Math.max(0, Math.min(daten.stunden - ansicht.fenster, ansicht.start));
+}
+
+function schoen(roh) {
+  if (roh <= 0) return 1;
+  const b = Math.pow(10, Math.floor(Math.log10(roh))), f = roh / b;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * b;
+}
+
+function zeitText(hh) {
+  if (daten.stunden <= 24) { const m = Math.round(hh * 60); return z2(Math.floor(m / 60)) + ":" + z2(m % 60); }
+  const d = zeitBei(hh);
+  if (daten.stunden <= 192)
+    return WT[d.getUTCDay()] + " " + z2(d.getUTCDate()) + "." + z2(d.getUTCMonth() + 1) + ". " + z2(d.getUTCHours()) + ":" + z2(d.getUTCMinutes());
+  return z2(d.getUTCDate()) + "." + z2(d.getUTCMonth() + 1) + "." + d.getUTCFullYear();
+}
+
+function striche(p) {
+  const res = [], maxS = Math.max(2, Math.floor(p.w / 80));
+  const von = ansicht.start, bis = ansicht.start + ansicht.fenster;
+  if (ansicht.fenster > 24 * 62) {                       // Monatsstriche
+    const a = zeitBei(von), b = zeitBei(bis);
+    const monate = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + 1;
+    let s = 12;
+    for (const k of [1, 2, 3, 6, 12]) if (monate / k <= maxS) { s = k; break; }
+    let d = new Date(Date.UTC(a.getUTCFullYear(), 0, 1));
+    while (d <= b) {
+      const hh = (d.getTime() - startMs()) / 3600000;
+      if (hh >= von && d.getUTCMonth() % s === 0)
+        res.push({ h: hh, t: MON[d.getUTCMonth()] + (d.getUTCMonth() === 0 ? " " + d.getUTCFullYear() : "") });
+      d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+    }
+    return res;
+  }
+  const fm = ansicht.fenster * 60;
+  let s = 20160;
+  for (const k of [1, 2, 5, 10, 15, 30, 60, 120, 180, 240, 360, 720, 1440, 2880, 4320, 10080, 20160])
+    if (fm / k <= maxS) { s = k; break; }
+  for (let m = Math.ceil(von * 60 / s - 1e-6) * s; m <= bis * 60 + 1e-3; m += s) {
+    const d = zeitBei(m / 60);
+    let t;
+    if (daten.stunden <= 24) { const mi = Math.round(m); t = z2(Math.floor(mi / 60)) + ":" + z2(mi % 60); }
+    else if (s >= 1440) t = (fm <= 8 * 1440 ? WT[d.getUTCDay()] + " " : "") + z2(d.getUTCDate()) + "." + z2(d.getUTCMonth() + 1) + ".";
+    else if (d.getUTCHours() === 0 && d.getUTCMinutes() === 0) t = WT[d.getUTCDay()] + " " + z2(d.getUTCDate()) + "." + z2(d.getUTCMonth() + 1) + ".";
+    else t = z2(d.getUTCHours()) + ":" + z2(d.getUTCMinutes());
+    res.push({ h: m / 60, t: t });
+  }
+  return res;
+}
+
+function luecken() {
+  const res = [], lu = daten.luecke / 60, ende = Math.min(daten.stunden, daten.jetztH);
+  if (ende <= 0 || daten.punkte.length === 0) return res;
+  let vor = 0, erster = true;
+  for (const q of daten.punkte) {
+    if (q.h - vor > (erster ? lu / 2 : lu)) res.push([vor, q.h]);
+    vor = q.h; erster = false;
+  }
+  if (ende - vor > lu) res.push([vor, ende]);
+  return res;
+}
+
+function rgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+}
+
+let schraffur = null;
+function muster() {
+  if (!schraffur) {
+    const c = document.createElement("canvas"); c.width = 8; c.height = 8;
+    const g = c.getContext("2d");
+    g.fillStyle = "#f7f7f7"; g.fillRect(0, 0, 8, 8);
+    g.strokeStyle = "#dedede"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, 8); g.lineTo(8, 0); g.moveTo(-2, 2); g.lineTo(2, -2); g.moveTo(6, 10); g.lineTo(10, 6); g.stroke();
+    schraffur = ctx.createPattern(c, "repeat");
+  }
+  return schraffur;
+}
+
+// ---------- Zeichnen ----------
+
+function linie(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+
+function zeichne() {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = "12px 'Segoe UI', Arial, sans-serif";
+  $("tipp").style.display = "none";
+  if (!daten) return;
+  const pk = daten.punkte;
+  if (pk.length === 0) {
+    obenRand = 26;
+    const p = plot();
+    ctx.strokeStyle = "#999"; ctx.strokeRect(p.x + 0.5, p.y + 0.5, p.w, p.h);
+    ctx.fillStyle = "#888"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("Keine Daten vorhanden", p.x + p.w / 2, p.y + p.h / 2);
+    return;
+  }
+  const lg = legendeLayout(w, pk);
+  obenRand = 26 + (lg.zeilen - 1) * 18;
+  const p = plot();
+
+  // Y-Skala aus den sichtbaren Werten
+  let mx = 10;
+  for (const q of pk) if (sichtbar(q)) mx = Math.max(mx, q.c, q.max ?? 0, q.a ?? 0);
+  const schritt = schoen(mx * 1.1 / 5);
+  yMax = Math.ceil(mx * 1.1 / schritt) * schritt;
+
+  // Lücken
+  ctx.save();
+  ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); ctx.clip();
+  for (const l of luecken()) {
+    const x1 = xh(l[0], p), x2 = xh(l[1], p);
+    if (x2 < p.x || x1 > p.x + p.w) continue;
+    ctx.fillStyle = muster();
+    ctx.fillRect(x1, p.y, Math.max(1, x2 - x1), p.h);
+    if (x2 - x1 > 80) {
+      ctx.fillStyle = "#aaa"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText("keine Daten", (Math.max(p.x, x1) + Math.min(p.x + p.w, x2)) / 2, p.y + 6);
+    }
+  }
+  ctx.restore();
+
+  // Raster und Beschriftung
+  ctx.strokeStyle = "#e0e0e0"; ctx.lineWidth = 1; ctx.fillStyle = "#666";
+  ctx.textBaseline = "middle";
+  for (let v = 0; v <= yMax + schritt / 1000; v += schritt) {
+    const y = Math.round(yv(v, p)) + 0.5;
+    linie(p.x, y, p.x + p.w, y);
+    ctx.textAlign = "right"; ctx.fillText(fmt(v, schritt >= 1 ? 0 : 1), p.x - 5, y);
+    ctx.textAlign = "left"; ctx.fillText(fmt(v * daten.faktor, 3), p.x + p.w + 5, y);
+  }
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for (const s of striche(p)) {
+    const x = Math.round(xh(s.h, p)) + 0.5;
+    if (x < p.x - 1 || x > p.x + p.w + 1) continue;
+    linie(x, p.y, x, p.y + p.h);
+    ctx.fillText(s.t, x, p.y + p.h + 5);
+  }
+  ctx.strokeStyle = "#999"; ctx.strokeRect(p.x + 0.5, p.y + 0.5, p.w, p.h);
+  ctx.textBaseline = "bottom";
+  ctx.textAlign = "right"; ctx.fillText("CPM", p.x - 5, p.y - 4);
+  ctx.textAlign = "left"; ctx.fillText("µSv/h", p.x + p.w + 5, p.y - 4);
+
+  // Übersichtsbalken
+  if (ansicht.fenster < daten.stunden - 1e-6) {
+    ctx.fillStyle = "#e4e4e4"; ctx.fillRect(p.x, p.y + p.h + 26, p.w, 6);
+    ctx.fillStyle = "#7d7d7d";
+    ctx.fillRect(p.x + ansicht.start / daten.stunden * p.w, p.y + p.h + 26, Math.max(4, ansicht.fenster / daten.stunden * p.w), 6);
+  }
+
+  // Kurven
+  ctx.save();
+  ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); ctx.clip();
+  const hatBand = pk.some(q => q.max != null), hatGeraet = pk.some(q => q.a != null);
+  if (hatBand) band(p);
+  ctx.strokeStyle = farben.mittel; ctx.lineWidth = Math.max(1, breite * 0.75); ctx.setLineDash([6, 4]);
+  const ym = yv(daten.mittel, p); linie(p.x, ym, p.x + p.w, ym);
+  ctx.setLineDash([]);
+  const sicht = pk.filter(sichtbar).length;
+  if (hatGeraet) reihe(p, "a", farben.geraet, Math.max(1, breite * 0.85), false);
+  reihe(p, "c", farben.cpm, breite, sicht > 0 && p.w / sicht >= 3);
+
+  if (ziehA !== null) {
+    const a = Math.max(p.x, Math.min(ziehA, ziehB)), b = Math.min(p.x + p.w, Math.max(ziehA, ziehB));
+    ctx.fillStyle = "rgba(0,120,215,0.18)"; ctx.fillRect(a, p.y, b - a, p.h);
+    ctx.strokeStyle = "#0078d7"; ctx.setLineDash([4, 3]); ctx.strokeRect(a + 0.5, p.y + 0.5, b - a, p.h); ctx.setLineDash([]);
+    if (b - a > 4) {
+      ctx.fillStyle = "#000"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText(zeitText(hx(a, p)) + " – " + zeitText(hx(b, p)), Math.min(a + 4, p.x + p.w - 200), p.y + 4);
+    }
+  }
+  ctx.restore();
+
+  legende(lg);
+
+  // Maus-Info
+  if (hover >= 0 && hover < pk.length && ziehA === null) {
+    const q = pk[hover], x = xh(q.h, p), y = yv(q.c, p);
+    ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.setLineDash([2, 3]); linie(x, p.y, x, p.y + p.h); ctx.setLineDash([]);
+    ctx.fillStyle = "#e00000"; ctx.beginPath(); ctx.arc(x, y, Math.max(4, breite + 2.5), 0, 2 * Math.PI); ctx.fill();
+    const t = $("tipp");
+    t.textContent = tippText(q);
+    t.style.display = "block";
+    const tw = t.offsetWidth, th = t.offsetHeight;
+    let lx = cv.offsetLeft + x + 12;
+    if (x + 12 + tw > p.x + p.w) lx = cv.offsetLeft + x - 12 - tw;
+    const ly = cv.offsetTop + Math.max(p.y + 2, Math.min(y - th - 8, p.y + p.h - th - 2));
+    t.style.left = lx + "px"; t.style.top = ly + "px";
+  }
+}
+
+function reihe(p, feld, farbe, lw, punkte) {
+  const lu = daten.luecke / 60, links = ansicht.start - lu, rechts = ansicht.start + ansicht.fenster + lu;
+  ctx.strokeStyle = farbe; ctx.fillStyle = farbe; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  let vor = null;
+  for (const q of daten.punkte) {
+    const v = q[feld];
+    if (v == null || q.h < links || q.h > rechts) { vor = null; continue; }
+    const x = xh(q.h, p), y = yv(v, p);
+    if (vor !== null && q.h - vor <= lu) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    vor = q.h;
+  }
+  ctx.stroke();
+  if (punkte) {
+    const r = (lw + 2.5) / 2;
+    for (const q of daten.punkte) {
+      if (q[feld] == null || !sichtbar(q)) continue;
+      ctx.beginPath(); ctx.arc(xh(q.h, p), yv(q[feld], p), r, 0, 2 * Math.PI); ctx.fill();
+    }
+  }
+}
+
+function band(p) {
+  const lu = daten.luecke / 60, links = ansicht.start - lu, rechts = ansicht.start + ansicht.fenster + lu;
+  let oben = [], unten = [], vor = null;
+  ctx.fillStyle = rgba(farben.cpm, 0.18);
+  ctx.strokeStyle = rgba(farben.cpm, 0.35); ctx.lineWidth = 1;
+  const fertig = () => {
+    if (oben.length >= 2) {
+      ctx.beginPath();
+      oben.forEach((pt, i) => i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]));
+      for (let i = unten.length - 1; i >= 0; i--) ctx.lineTo(unten[i][0], unten[i][1]);
+      ctx.closePath(); ctx.fill();
+    } else if (oben.length === 1) {
+      linie(oben[0][0], oben[0][1], unten[0][0], unten[0][1]);
+    }
+    oben = []; unten = [];
+  };
+  for (const q of daten.punkte) {
+    if (q.max == null || q.h < links || q.h > rechts) { fertig(); vor = null; continue; }
+    if (vor !== null && q.h - vor > lu) fertig();
+    const x = xh(q.h, p);
+    oben.push([x, yv(q.max, p)]); unten.push([x, yv(q.min, p)]);
+    vor = q.h;
+  }
+  fertig();
+}
+
+function legendeEintraege(pk) {
+  const e = [[farben.cpm, daten.nameCpm, 0]];
+  if (pk.some(q => q.max != null)) e.push([farben.cpm, daten.nameBand, 2]);
+  if (pk.some(q => q.a != null)) e.push([farben.geraet, "Ø Gerät", 0]);
+  e.push([farben.mittel, daten.nameMittel + " (" + fmt(daten.mittel, 1) + ")", 1]);
+  return e;
+}
+
+// Legende rechtsbündig über dem Diagramm; ist der Platz zu knapp, wird sie linksbündig umgebrochen
+function legendeLayout(w, pk) {
+  ctx.font = "12px 'Segoe UI', Arial, sans-serif";
+  const e = legendeEintraege(pk).map(it => ({ farbe: it[0], text: it[1], art: it[2], b: ctx.measureText(it[1]).width + 34 }));
+  const gesamt = e.reduce((s, it) => s + it.b, 0);
+  const rechts = w - 62 - 40, links = 56 + 30;       // Platz zwischen "CPM" und "µSv/h"
+  let zeilen = 1;
+  if (gesamt <= rechts - links) {
+    let x = rechts - gesamt;
+    for (const it of e) { it.x = x; it.y = 13; x += it.b; }
+  } else {
+    let x = 8;
+    for (const it of e) {
+      if (x + it.b > w - 8 && x > 8) { zeilen++; x = 8; }
+      it.x = x; it.y = 13 + (zeilen - 1) * 18; x += it.b;
+    }
+    zeilen++;                                          // eigene Zeile für "CPM" / "µSv/h"
+  }
+  return { eintraege: e, zeilen: zeilen };
+}
+
+function legende(lg) {
+  ctx.font = "12px 'Segoe UI', Arial, sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  for (const it of lg.eintraege) {
+    if (it.art === 2) { ctx.fillStyle = rgba(it.farbe, 0.3); ctx.fillRect(it.x, it.y - 5, 18, 10); }
+    else {
+      ctx.strokeStyle = it.farbe; ctx.lineWidth = Math.max(2, breite);
+      ctx.setLineDash(it.art === 1 ? [6, 4] : []); linie(it.x, it.y, it.x + 18, it.y); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = "#222"; ctx.fillText(it.text, it.x + 22, it.y);
+  }
+}
+
+function tippText(q) {
+  let t = q.z + "   " + fmt(q.c, q.max != null ? 1 : 0) + " CPM   " + fmt(q.c * daten.faktor, 3) + " µSv/h";
+  if (q.max != null) t += "\n" + daten.nameBand + ": " + fmt(q.min, 1) + " – " + fmt(q.max, 1) + " CPM";
+  if (q.n) t += "\n" + q.n + " Messwerte";
+  if (q.d != null) t += "\nDosis: " + fmt(q.d, 2) + " µSv";
+  if (q.a != null) t += "\nØ Gerät: " + fmt(q.a, 0) + " CPM";
+  if (q.v != null) t += "\nSpannung: " + fmt(q.v, 0) + " V";
+  return t;
+}
+
+// ---------- Maus ----------
+
+function mausX(e) { return e.clientX - cv.getBoundingClientRect().left; }
+function mausY(e) { return e.clientY - cv.getBoundingClientRect().top; }
+
+cv.addEventListener("mousemove", e => {
+  if (!daten) return;
+  const x = mausX(e), y = mausY(e), p = plot();
+  if (ziehA !== null) { ziehB = x; zeichne(); return; }
+  let neu = -1;
+  if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) {
+    let best = Infinity;
+    daten.punkte.forEach((q, i) => {
+      if (!sichtbar(q)) return;
+      const d = Math.abs(xh(q.h, p) - x);
+      if (d < best) { best = d; neu = i; }
+    });
+  }
+  if (neu !== hover) { hover = neu; zeichne(); }
+});
+cv.addEventListener("mouseleave", () => { if (ziehA === null && hover !== -1) { hover = -1; zeichne(); } });
+cv.addEventListener("mousedown", e => {
+  if (!daten || e.button !== 0) return;
+  const x = mausX(e), p = plot();
+  if (x >= p.x && x <= p.x + p.w) { ziehA = x; ziehB = x; e.preventDefault(); }
+});
+window.addEventListener("mouseup", () => {
+  if (ziehA === null) return;
+  const p = plot();
+  const a = Math.max(p.x, Math.min(ziehA, ziehB)), b = Math.min(p.x + p.w, Math.max(ziehA, ziehB));
+  ziehA = null;
+  if (b - a >= 6) {
+    const s = hx(a, p), en = hx(b, p);
+    ansicht = { start: s, fenster: Math.max(minFenster(), en - s) };
+    begrenzen();
+  }
+  zeichne();
+});
+cv.addEventListener("dblclick", () => { if (daten) { ansicht = { start: 0, fenster: daten.stunden }; zeichne(); } });
+cv.addEventListener("wheel", e => {
+  if (!daten) return;
+  e.preventDefault();
+  const p = plot(), x = Math.max(p.x, Math.min(p.x + p.w, mausX(e)));
+  if (e.shiftKey) {
+    ansicht.start += Math.sign(e.deltaY || e.deltaX) * ansicht.fenster * 0.15;
+  } else {
+    const anker = hx(x, p), anteil = (x - p.x) / p.w;
+    ansicht.fenster *= e.deltaY < 0 ? 0.8 : 1.25;
+    ansicht.fenster = Math.max(minFenster(), Math.min(daten.stunden, ansicht.fenster));
+    ansicht.start = anker - anteil * ansicht.fenster;
+  }
+  begrenzen();
+  zeichne();
+}, { passive: false });
+window.addEventListener("resize", zeichne);
+
+// ---------- Tageswerte (eigener Tab: ?ansicht=tageswerte) ----------
+
+let tBereich = "letzte30";
+let tAntwort = null;
+
+// Vom Startbildschirm gestartet (iPhone/iPad/Android als App): kein Tab-Wechsel möglich -> im selben Fenster öffnen
+const ALS_APP = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const urlUebersicht = () => location.pathname;              // gleiche Seite ohne ?ansicht=…
+$("tageswerteKnopf").onclick = () => {
+  const ziel = new URL("?ansicht=tageswerte", location.href).href;
+  if (ALS_APP) location.href = ziel;
+  else if (!window.open(ziel, "_blank")) location.href = ziel;   // Popup blockiert -> im selben Fenster
+};
+$("tZurueck").onclick = () => {
+  // im Browser als eigener Tab geöffnet: Tab schließen, die ursprüngliche Seite ist noch da
+  if (!ALS_APP && window.opener && !window.opener.closed) {
+    try { window.opener.focus(); } catch (e) { }
+    window.close();
+    setTimeout(() => { location.href = urlUebersicht(); }, 300);   // falls der Browser das Schließen verweigert
+  } else {
+    location.href = urlUebersicht();
+  }
+};
+
+const urlTageswerte = b => STATISCH ? "daten/tageswerte-" + b + ".json" + frisch() : "/api/tageswerte?bereich=" + b;
+
+async function ladeTageswerte(behalteZoom) {
+  let neu;
+  try {
+    const r = await fetch(urlTageswerte(tBereich), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    neu = await r.json();
+  } catch (e) {
+    neu = Object.assign(leererZeitraum("monat", (tBereich === "letzte30" ? lokalHeute().substring(0, 7) : tBereich) + "-01"),
+                        { titel: "Für diesen Zeitraum liegen keine Tageswerte vor.", zeilen: [], zusammenfassung: "",
+                          monate: tAntwort ? tAntwort.monate : [] });
+  }
+  const gleich = daten && daten.start === neu.start && daten.stunden === neu.stunden;
+  tAntwort = neu;
+  daten = neu;                                   // gleiches Format wie /api/daten -> dasselbe Diagramm
+  if (!behalteZoom || !gleich) ansicht = { start: 0, fenster: daten.stunden };
+  hover = -1;
+  $("titel").textContent = neu.titel;
+  $("tLetzte").classList.toggle("aktiv", tBereich === "letzte30");
+
+  // Monatsauswahl
+  const sel = $("tMonat");
+  const opts = ['<option value="">– Monat wählen –</option>'].concat(
+    (neu.monate || []).map(m => '<option value="' + m.wert + '">' + m.text + "</option>"));
+  if (sel.dataset.stand !== JSON.stringify(neu.monate || [])) { sel.innerHTML = opts.join(""); sel.dataset.stand = JSON.stringify(neu.monate || []); }
+  sel.value = tBereich === "letzte30" ? "" : tBereich;
+
+  // Tabelle (neuester Tag oben)
+  const heute = (info && info.heute) || lokalHeute();
+  const f = (v, d) => v == null ? "–" : fmt(v, d);
+  $("tabelle").tBodies[0].innerHTML = (neu.zeilen || []).map(z =>
+    '<tr class="' + (z.daten ? "" : "leer") + (z.iso === heute ? " heute" : "") + '"><td>' + z.datum + "</td><td>" + z.tag +
+    "</td><td>" + f(z.mittel, 1) + "</td><td>" + f(z.min, 0) + "</td><td>" + f(z.max, 0) + "</td><td>" + f(z.usv, 3) +
+    "</td><td>" + f(z.dosis, 2) + "</td><td>" + (z.daten ? z.n : "–") + "</td><td>" + (z.daten ? f(z.stunden, 1) : "–") + "</td></tr>").join("");
+  $("summe").textContent = neu.zusammenfassung || "";
+  zeichne();
+}
+
+$("tLetzte").onclick = () => { tBereich = "letzte30"; ladeTageswerte(false); };
+$("tMonat").onchange = e => { tBereich = e.target.value || "letzte30"; ladeTageswerte(false); };
+$("tCsv").onclick = e => {
+  e.preventDefault();
+  if (!tAntwort || !tAntwort.zeilen) return;
+  const n = (v, d) => v == null ? "" : fmt(v, d).replace(/\./g, "");
+  const zeilen = ["Datum;Tag;Mittel_CPM;Min_CPM;Max_CPM;uSv_h;Dosis_uSv;Messwerte;Messzeit_h"].concat(
+    tAntwort.zeilen.map(z => [z.datum, z.tag, n(z.mittel, 1), n(z.min, 0), n(z.max, 0), n(z.usv, 3), n(z.dosis, 2),
+                              z.daten ? z.n : "", z.daten ? n(z.stunden, 1) : ""].join(";")));
+  const blob = new Blob(["\ufeff" + zeilen.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Tageswerte_" + tBereich + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+// ---------- Kontaktformular (über FormSubmit oder Web3Forms) ----------
+
+function kontaktOeffnen() { $("kontaktMeldung").textContent = ""; $("kontaktHinter").classList.add("offen"); $("kName").focus(); }
+function kontaktSchliessen() { $("kontaktHinter").classList.remove("offen"); }
+$("kontaktKnopf").onclick = kontaktOeffnen;
+$("kontaktAbbrechen").onclick = kontaktSchliessen;
+$("kontaktHinter").addEventListener("mousedown", e => { if (e.target === $("kontaktHinter")) kontaktSchliessen(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") kontaktSchliessen(); });
+
+$("kontaktFenster").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!info || !info.kontakt) return;
+  if ($("kFalle").value) { kontaktSchliessen(); return; }        // Spam-Falle
+  const k = info.kontakt, meldung = $("kontaktMeldung"), knopf = $("kontaktSenden");
+  const name = $("kName").value.trim(), mail = $("kMail").value.trim(), text = $("kText").value.trim();
+  if (!name || !text) { meldung.style.color = "#c00"; meldung.textContent = "Bitte Name und Nachricht eingeben."; return; }
+  let url, daten2;
+  if (k.dienst === "web3forms") {
+    url = "https://api.web3forms.com/submit";
+    daten2 = { access_key: k.ziel, subject: k.betreff, from_name: "Geigercounter-Webseite", name: name, email: mail, message: text, botcheck: "" };
+  } else {
+    url = "https://formsubmit.co/ajax/" + encodeURIComponent(k.ziel);
+    daten2 = { _subject: k.betreff, _template: "table", _captcha: "false", name: name, email: mail, message: text };
+  }
+  knopf.disabled = true; meldung.style.color = "#666"; meldung.textContent = "Wird gesendet …";
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(daten2) });
+    const a = await r.json().catch(() => ({}));
+    if (r.ok && (a.success === true || a.success === "true")) {
+      meldung.style.color = "#228b22"; meldung.textContent = "Danke! Die Nachricht wurde gesendet.";
+      $("kText").value = "";
+      setTimeout(kontaktSchliessen, 2500);
+    } else {
+      meldung.style.color = "#c00"; meldung.textContent = "Nicht gesendet: " + (a.message || ("Fehler " + r.status));
+    }
+  } catch (err) {
+    meldung.style.color = "#c00"; meldung.textContent = "Nicht gesendet – keine Verbindung zum Formular-Dienst.";
+  } finally { knopf.disabled = false; }
+});
+
+// ---------- Start ----------
+const TAGESWERTE = new URLSearchParams(location.search).get("ansicht") === "tageswerte";
+if (TAGESWERTE) {
+  document.body.classList.add("tageswerte");
+  document.title = "Tageswerte – Geigercounter";
+  $("hinweis").textContent = "Ein Punkt pro Tag (Tagesmittel mit Min/Max) · Bereich markieren: vergrößern · Doppelklick: alles";
+}
+(async () => {
+  await ladeAktuell();
+  if (TAGESWERTE) await ladeTageswerte(false); else await ladeDaten(false);
+  const sek = Math.max(10, (info && (info.aktualisierung || info.intervall)) || 60);
+  setTimeout(zyklus, sek * 1000);
+})();
+</script>
+</body>
+</html>
